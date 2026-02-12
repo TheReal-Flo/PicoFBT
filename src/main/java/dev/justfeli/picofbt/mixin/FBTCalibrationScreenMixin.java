@@ -54,35 +54,6 @@ public class FBTCalibrationScreenMixin {
                 dataHolder.vr.calibrateFBT(yaw + (float) Math.PI);
                 dataHolder.vrSettings.saveOptions();
 
-                // Send chat message using reflection
-                try {
-                    // Get minecraft field from Screen (parent class)
-                    java.lang.reflect.Field minecraftField = this.getClass().getSuperclass()
-                            .getDeclaredField("minecraft");
-                    minecraftField.setAccessible(true);
-                    Object minecraft = minecraftField.get(this);
-
-                    if (minecraft != null) {
-                        // Get player field
-                        java.lang.reflect.Field playerField = minecraft.getClass().getField("player");
-                        Object player = playerField.get(minecraft);
-
-                        if (player != null) {
-                            // Create message Component
-                            Class<?> componentClass = Class.forName("net.minecraft.network.chat.Component");
-                            java.lang.reflect.Method literalMethod = componentClass.getMethod("literal", String.class);
-                            Object message = literalMethod.invoke(null, "✅ FBT Auto-Calibration Successful!");
-
-                            // Send message
-                            java.lang.reflect.Method displayMethod = player.getClass().getMethod("displayClientMessage",
-                                    componentClass, boolean.class);
-                            displayMethod.invoke(player, message, false);
-                        }
-                    }
-                } catch (Exception e) {
-                    PicoFBTMod.LOGGER.warn("Failed to send chat message: " + e.getMessage());
-                }
-
                 this.fbtStableTrackingStartTime = 0; // Reset
             }
         } else {

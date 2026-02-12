@@ -5,8 +5,7 @@
   "compatibilityLevel": "JAVA_17",
   "mixins": [
     "MCOpenXRMixin",
-    "MCVRAccessor",
-    "FBTCalibrationScreenMixin"
+    "MCVRAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
