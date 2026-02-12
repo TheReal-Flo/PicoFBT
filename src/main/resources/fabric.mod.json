@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "id": "picofbt",
+  "version": "${version}",
+  "name": "PicoFBT",
+  "description": "Pico Full Body Tracking support for QuestCraft",
+  "authors": [],
+  "contact": {},
+  "license": "MIT",
+  "icon": "assets/picofbt/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.justfeli.picofbt.client.PicofbtClient"
+    ],
+    "main": [
+      "dev.justfeli.picofbt.PicoFBTMod"
+    ]
+  },
+  "mixins": [
+    "picofbt.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
